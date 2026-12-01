@@ -27,7 +27,11 @@
     {% endif %}
 
     <h2 class="archive__item-title" itemprop="headline">
-      {{ title }}
+      {% if post.collection == 'posts' %}
+        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+      {% else %}
+        {{ title }}
+      {% endif %}
     </h2>
     
     {% if post.read_time %}
